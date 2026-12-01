@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <g fill="#9AA1A6">
+    <rect x="14" y="4" width="5" height="10" rx="1"/><rect x="29.5" y="4" width="5" height="10" rx="1"/><rect x="45" y="4" width="5" height="10" rx="1"/>
+    <rect x="14" y="50" width="5" height="10" rx="1"/><rect x="29.5" y="50" width="5" height="10" rx="1"/><rect x="45" y="50" width="5" height="10" rx="1"/>
+  </g>
+  <rect x="6" y="12" width="52" height="40" rx="6" fill="#1E5B3F"/>
+  <circle cx="14" cy="20" r="3" fill="#163F2D"/>
+  <text x="32" y="41" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="21" font-weight="700" fill="#F3F0E8">AA</text>
+</svg>

@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anson Antony · Computer Engineering @ UF</title>
+  <meta name="description" content="Anson Antony: Computer Engineering student at the University of Florida. iOS apps, hardware bridges, and the tests that keep them honest.">
+  <meta name="theme-color" content="#E6ECE1">
+  <meta property="og:title" content="Anson Antony">
+  <meta property="og:description" content="From the breadboard to the App Store.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=JetBrains+Mono:wght@400;500;700&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add("js")</script>
+  <script src="main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Icon sprite (Lucide icons, ISC license) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></symbol>
+</svg>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="Anson Antony, back to top">
+      <svg viewBox="0 0 64 44" aria-hidden="true">
+        <g fill="#9AA1A6"><rect x="14" y="0" width="5" height="8" rx="1"/><rect x="29.5" y="0" width="5" height="8" rx="1"/><rect x="45" y="0" width="5" height="8" rx="1"/><rect x="14" y="36" width="5" height="8" rx="1"/><rect x="29.5" y="36" width="5" height="8" rx="1"/><rect x="45" y="36" width="5" height="8" rx="1"/></g>
+        <rect x="4" y="6" width="56" height="32" rx="6" fill="#1E5B3F"/>
+        <circle cx="12" cy="13" r="2.5" fill="#163F2D"/>
+        <text x="32" y="29" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="17" font-weight="700" fill="#F3F0E8">AA</text>
+      </svg>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#toolkit">Toolkit</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="keys">
+      <button class="key now-playing" type="button" hidden aria-label="Pause music">
+        <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      </button>
+      <a class="key" href="https://github.com/anson-antony1" target="_blank" rel="noopener" aria-label="GitHub"><svg><use href="#i-github"/></svg></a>
+      <a class="key" href="https://linkedin.com/in/anson-antony-a913402b2" target="_blank" rel="noopener" aria-label="LinkedIn"><svg><use href="#i-linkedin"/></svg></a>
+      <a class="key" href="resume.pdf" target="_blank" rel="noopener" aria-label="Resume (PDF)"><svg><use href="#i-file"/></svg></a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="led-dot" aria-hidden="true"></span>Computer Engineering @ UF · Class of '28</p>
+      <h1 class="name">Anson<br>Antony<span class="dot">.</span></h1>
+      <p class="tagline">From the <em>breadboard</em><br>to the <em>App Store.</em></p>
+      <p class="intro">I build iOS apps, wire sensors to the cloud, and write the tests that keep both honest.</p>
+      <div class="hero-actions">
+        <a class="key key-lg" href="https://github.com/anson-antony1" target="_blank" rel="noopener" aria-label="GitHub"><svg><use href="#i-github"/></svg></a>
+        <a class="key key-lg" href="https://linkedin.com/in/anson-antony-a913402b2" target="_blank" rel="noopener" aria-label="LinkedIn"><svg><use href="#i-linkedin"/></svg></a>
+        <a class="key key-lg" href="resume.pdf" target="_blank" rel="noopener" aria-label="Resume (PDF)"><svg><use href="#i-file"/></svg></a>
+        <a class="btn-line" href="#projects">See what I've built <span aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+
+    <div class="desk" aria-label="A desk with some of my things on it">
+      <!-- Polaroid. Drop a photo named photo.jpg next to index.html and it shows up here. -->
+      <figure class="obj polaroid" style="--x:1%;--y:4%;--r:-6deg;--w:29cqw;--i:0">
+        <svg class="clip" viewBox="0 0 90 60" aria-hidden="true"><path d="M24 34 L31 5 H59 L66 34" fill="none" stroke="#A3A9AE" stroke-width="3.5" stroke-linejoin="round"/><rect x="8" y="30" width="74" height="26" rx="4" fill="#1A1E19"/><rect x="8" y="30" width="74" height="7" rx="3" fill="#353B33"/></svg>
+        <div class="photo">
+          <span class="initials" aria-hidden="true">AA</span>
+          <small aria-hidden="true">photo.jpg goes here</small>
+          <img src="photo.jpg" alt="Anson Antony" onerror="this.remove()">
+        </div>
+        <figcaption>hi, I'm Anson.</figcaption>
+      </figure>
+
+      <!-- Backd on a phone (illustration) -->
+      <a class="obj phone" href="https://apps.apple.com/us/app/backd/id6782731742" target="_blank" rel="noopener" aria-label="Backd on the App Store" style="--x:37%;--y:1%;--r:5deg;--w:23cqw;--i:1">
+        <div class="phone-frame">
+          <span class="island" aria-hidden="true"></span>
+          <div class="screen" aria-hidden="true">
+            <div class="app-head"><b>Backd</b><span>3/5 this week</span></div>
+            <p class="app-label">Today</p>
+            <div class="goal"><strong>Run 2 miles</strong><span>Proof · Apple Health</span><em class="pill">Proved ✓</em></div>
+            <div class="goal"><strong>Read 20 pages</strong><span>Proof · Photo</span><em class="pill due">Due 10 PM</em></div>
+            <div class="goal"><strong>Gym before class</strong><span>Proof · Location</span><em class="pill friend">Backed by a friend</em></div>
+            <span class="prove">Prove it</span>
+          </div>
+        </div>
+        <span class="tag">Backd · on the App Store ↗</span>
+      </a>
+
+      <!-- Award rosette -->
+      <a class="obj rosette" href="#projects" aria-label="5 hackathon awards, see projects" style="--x:76%;--y:2%;--r:9deg;--w:18cqw;--i:2">
+        <svg viewBox="0 0 160 230" aria-hidden="true">
+          <path d="M52 120 L30 222 L50 206 L64 228 L82 128 Z" fill="#9A4A1B"/>
+          <path d="M108 120 L130 222 L110 206 L96 228 L78 128 Z" fill="#B85C25"/>
+          <circle cx="80" cy="80" r="66" fill="none" stroke="#F2C230" stroke-width="24" stroke-dasharray="7 3.4"/>
+          <circle cx="80" cy="80" r="52" fill="#FBF6E4" stroke="#B85C25" stroke-width="3"/>
+          <circle cx="80" cy="80" r="45" fill="none" stroke="#B85C25" stroke-width="1" stroke-dasharray="2 3"/>
+          <text x="80" y="52" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="500" font-size="9" letter-spacing="1.5" fill="#1A1E19">HACKATHON</text>
+          <text x="80" y="94" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="38" fill="#1E5B3F">5×</text>
+          <text x="80" y="113" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="500" font-size="9" letter-spacing="1.5" fill="#1A1E19">AWARDS</text>
+        </svg>
+      </a>
+
+      <!-- Oscilloscope music player -->
+      <div class="obj scope" style="--x:62%;--y:37%;--r:3deg;--w:36cqw;--i:3">
+        <div class="scope-body">
+          <div class="scope-top"><span>SCOPE-01 · 1 CH</span><span class="power" aria-hidden="true"></span></div>
+          <div class="scope-main">
+            <div class="scope-screen">
+              <canvas width="440" height="260" aria-hidden="true"></canvas>
+              <span class="scope-read" aria-hidden="true">CH1 · STOP</span>
+            </div>
+            <div class="scope-panel" aria-hidden="true">
+              <span class="knob"></span>
+              <span class="knob sm"></span>
+              <span class="knob sm"></span>
+            </div>
+          </div>
+          <div class="scope-foot">
+            <button class="run" type="button" aria-pressed="false" aria-label="Play Stressed Out (instrumental) by Babyface">RUN</button>
+            <p class="scope-label"><b>Stressed Out</b><span>Babyface · instrumental</span></p>
+          </div>
+        </div>
+        <!-- data-start: where the song kicks in, in seconds. Found with tools/find_audio_start.py -->
+        <audio id="song" src="audio/stressed-out.mp3" preload="metadata" data-start="6.95"></audio>
+      </div>
+
+      <!-- Groundwork site beacon -->
+      <figure class="obj beacon" style="--x:0%;--y:61%;--r:-3deg;--w:39cqw;--i:4">
+        <svg viewBox="0 0 330 230" role="img" aria-label="The Arduino site beacon I built for Groundwork">
+          <path d="M120 26 C 118 -10, 150 -6, 160 -30" stroke="#C8372D" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <path d="M148 26 C 150 -2, 190 0, 205 -30" stroke="#F2C230" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <path d="M176 26 C 182 6, 230 10, 250 -24" stroke="#2F6FD1" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <rect x="12" y="20" width="310" height="204" rx="10" fill="#0E7C86" stroke="#0A5F67" stroke-width="2"/>
+          <g fill="#E6ECE1" stroke="#B9BEC2" stroke-width="2"><circle cx="28" cy="36" r="6"/><circle cx="306" cy="36" r="6"/><circle cx="28" cy="208" r="6"/><circle cx="306" cy="208" r="6"/></g>
+          <rect x="96" y="22" width="180" height="12" fill="#1A1E19"/>
+          <g fill="#D4A548"><rect x="102" y="25" width="5" height="5"/><rect x="116" y="25" width="5" height="5"/><rect x="130" y="25" width="5" height="5"/><rect x="144" y="25" width="5" height="5"/><rect x="158" y="25" width="5" height="5"/><rect x="172" y="25" width="5" height="5"/><rect x="186" y="25" width="5" height="5"/><rect x="200" y="25" width="5" height="5"/><rect x="214" y="25" width="5" height="5"/><rect x="228" y="25" width="5" height="5"/><rect x="242" y="25" width="5" height="5"/><rect x="256" y="25" width="5" height="5"/></g>
+          <rect x="0" y="52" width="44" height="40" rx="3" fill="#C9CDD1" stroke="#8E9499" stroke-width="2"/>
+          <rect x="0" y="160" width="36" height="32" rx="3" fill="#232822"/>
+          <rect x="58" y="50" width="240" height="104" rx="6" fill="#1F4A2A"/>
+          <rect x="70" y="62" width="216" height="80" rx="3" fill="#111"/>
+          <rect class="lcd-glass" x="76" y="68" width="204" height="68" rx="2" fill="#B5D334"/>
+          <text class="lcd-line" id="lcd1" x="88" y="96" font-family="JetBrains Mono, monospace" font-size="17" font-weight="500" fill="#22320F" xml:space="preserve">GROUNDWORK</text>
+          <text class="lcd-line" id="lcd2" x="88" y="122" font-family="JetBrains Mono, monospace" font-size="17" font-weight="500" fill="#22320F" xml:space="preserve">SITE BEACON</text>
+          <rect x="130" y="172" width="104" height="30" rx="2" fill="#1A1E19"/>
+          <g fill="#B9BEC2"><rect x="136" y="166" width="4" height="6"/><rect x="148" y="166" width="4" height="6"/><rect x="160" y="166" width="4" height="6"/><rect x="172" y="166" width="4" height="6"/><rect x="184" y="166" width="4" height="6"/><rect x="196" y="166" width="4" height="6"/><rect x="208" y="166" width="4" height="6"/><rect x="220" y="166" width="4" height="6"/></g>
+          <circle class="led led-red" cx="256" cy="176" r="5.5" fill="#E0463A"/>
+          <circle class="led led-green" cx="274" cy="176" r="5.5" fill="#53C26B"/>
+          <circle cx="282" cy="204" r="0" fill="none"/>
+          <circle cx="92" cy="188" r="17" fill="#1A1E19"/><circle cx="92" cy="188" r="3.5" fill="#444"/>
+          <text x="248" y="206" font-family="JetBrains Mono, monospace" font-size="9" fill="#E6ECE1" letter-spacing="1">GW-BEACON</text>
+        </svg>
+        <figcaption>Groundwork site beacon · 1st @ SwampHacks XII</figcaption>
+      </figure>
+
+      <!-- Sticky note -->
+      <div class="obj sticky" style="--x:47%;--y:72%;--r:-4deg;--w:17cqw;--i:5">
+        <span class="sticky-head">note to self</span>
+        <p>Goal: run 3× this week.<br>Proof: required.</p>
+      </div>
+
+      <!-- Resistor -->
+      <figure class="obj resistor" style="--x:70%;--y:80%;--r:-12deg;--w:25cqw;--i:6">
+        <svg viewBox="0 0 200 40" aria-hidden="true">
+          <line x1="0" y1="20" x2="200" y2="20" stroke="#9AA1A6" stroke-width="3" stroke-linecap="round"/>
+          <rect x="56" y="8" width="88" height="24" rx="12" fill="#E5C597"/>
+          <rect x="72" y="8" width="7" height="24" fill="#6B3E1E"/><rect x="86" y="8" width="7" height="24" fill="#151515"/><rect x="100" y="8" width="7" height="24" fill="#E0701E"/><rect x="126" y="8" width="7" height="24" fill="#C9A23A"/>
+        </svg>
+        <figcaption>10kΩ, for scale</figcaption>
+      </figure>
+
+      <p class="desk-hint" aria-hidden="true">everything on the desk moves · <button type="button" class="tidy">tidy up</button></p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="titleblock" aria-hidden="true">
+      <div><span>Drawn by</span>A. Antony</div>
+      <div><span>Discipline</span>Computer Eng.</div>
+      <div><span>Location</span>Gainesville, FL</div>
+      <div><span>Rev</span>2026.12</div>
+      <div><span>Sheet</span>00 / 05</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 01 ABOUT ============ -->
+<section class="section about" id="about">
+  <svg class="doodle d1" viewBox="0 0 48 40" aria-hidden="true"><path d="M2 12 H12 M2 28 H12 M12 4 H24 A16 16 0 0 1 24 36 H12 Z M40 20 H47"/></svg>
+  <svg class="doodle d2" viewBox="0 0 32 30" aria-hidden="true"><path d="M16 2 V14 M4 14 H28 M8 20 H24 M12 26 H20"/></svg>
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="reveal">
+        <p class="sheet">Sheet 01 <i></i> About</p>
+        <h2 class="title">Hey, I'm <em>Anson.</em></h2>
+      </div>
+      <div class="about-copy reveal">
+        <p class="lead">I'm a Computer Engineering student at UF who likes building things people actually use, from the firmware up to the App Store.</p>
+        <p>Right now that's Backd, my accountability app, plus engineering work at StopSafe, UF GRiP and Dream Team Engineering. I care about software that holds up: tests, invariant checks, and knowing what every line does.</p>
+        <div class="edu">
+          <p class="edu-school">University of Florida</p>
+          <div class="edu-row"><h3>B.S. Computer Engineering</h3><span class="edu-year">'28</span></div>
+          <p class="edu-meta">3.75 GPA · Dean's List · Expected May 2028</p>
+          <p class="edu-courses">Data Structures &amp; Algorithms · Operating Systems · Digital Logic · Computer Organization</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="readouts reveal">
+      <div class="readout"><span class="ch">CH1</span><div class="lcd"><span class="num" data-count="1082" data-ghost="8,888">1,082</span></div><p>commits on Backd as sole developer</p></div>
+      <div class="readout"><span class="ch">CH2</span><div class="lcd"><span class="num" data-count="58" data-ghost="88">58</span></div><p>invariant checks that fail the build</p></div>
+      <div class="readout"><span class="ch">CH3</span><div class="lcd"><span class="num" data-count="538" data-ghost="888">538</span><span class="unit">ms</span></div><p>median sensor-to-screen time on Groundwork</p></div>
+      <div class="readout"><span class="ch">CH4</span><div class="lcd"><span class="num" data-count="5" data-ghost="8">5</span></div><p>hackathon awards</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 TOOLKIT ============ -->
+<section class="section toolkit" id="toolkit">
+  <svg class="doodle d3" viewBox="0 0 50 24" aria-hidden="true"><path d="M2 12 H10 L13 4 L19 20 L25 4 L31 20 L37 4 L40 12 H48"/></svg>
+  <div class="wrap">
+    <div class="reveal">
+      <p class="sheet">Sheet 02 <i></i> Toolkit</p>
+      <h2 class="title">My <em>parts bin.</em></h2>
+    </div>
+    <div class="bins">
+      <article class="bin reveal">
+        <header><span class="bin-label">Languages</span><span class="bin-count">08</span></header>
+        <ul class="parts"><li>Python</li><li>SQL</li><li>C++</li><li>TypeScript</li><li>C</li><li>Swift</li><li>Java</li><li>JavaScript</li></ul>
+        <span class="handle" aria-hidden="true"></span>
+      </article>
+      <article class="bin reveal">
+        <header><span class="bin-label">Backend &amp; data</span><span class="bin-count">08</span></header>
+        <ul class="parts"><li>PostgreSQL</li><li>FastAPI</li><li>REST APIs</li><li>SQLite</li><li>scikit-learn</li><li>NumPy</li><li>Docker</li><li>Auth0</li></ul>
+        <span class="handle" aria-hidden="true"></span>
+      </article>
+      <article class="bin reveal">
+        <header><span class="bin-label">Mobile &amp; web</span><span class="bin-count">05</span></header>
+        <ul class="parts"><li>iOS (Swift)</li><li>React Native</li><li>React</li><li>Next.js</li><li>Node.js</li></ul>
+        <span class="handle" aria-hidden="true"></span>
+      </article>
+      <article class="bin reveal">
+        <header><span class="bin-label">Hardware</span><span class="bin-count">04</span></header>
+        <ul class="parts"><li>Arduino</li><li>Bluetooth LE</li><li>Serial / USB bridges</li><li>Embedded C</li></ul>
+        <span class="handle" aria-hidden="true"></span>
+      </article>
+      <article class="bin reveal">
+        <header><span class="bin-label">Practices</span><span class="bin-count">06</span></header>
+        <ul class="parts"><li>pytest</li><li>Catch2</li><li>GitHub Actions CI/CD</li><li>Git &amp; code review</li><li>Render deploys</li><li>AI-assisted dev (Claude Code)</li></ul>
+        <span class="handle" aria-hidden="true"></span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 EXPERIENCE ============ -->
+<section class="section experience" id="experience">
+  <svg class="doodle d4" viewBox="0 0 44 32" aria-hidden="true"><path d="M2 16 H18 M18 4 V28 M26 4 V28 M26 16 H42"/></svg>
+  <div class="wrap">
+    <div class="reveal">
+      <p class="sheet">Sheet 03 <i></i> Experience</p>
+      <h2 class="title">Where I've <em>shipped.</em></h2>
+    </div>
+    <ol class="trace">
+      <li class="trace-item reveal">
+        <div class="when">2026<small>Present</small></div>
+        <span class="via" aria-hidden="true"></span>
+        <article class="job">
+          <p class="job-kind">AI roadside-safety startup · Remote</p>
+          <h3>StopSafe</h3>
+          <p class="role">Software Engineer</p>
+          <p>Built 10 of the app's 19 screens and the full 17-component library the product runs on, through a branch-and-review workflow with design review. Wired capture, OCR, review and export flows to an on-device SQL layer so records still work without a network.</p>
+          <ul class="tags"><li>Mobile</li><li>SQL</li><li>Component library</li></ul>
+        </article>
+      </li>
+      <li class="trace-item reveal">
+        <div class="when">2026<small>Present</small></div>
+        <span class="via" aria-hidden="true"></span>
+        <article class="job">
+          <p class="job-kind">UF Health Shands · Gainesville, FL</p>
+          <h3>Dream Team Engineering</h3>
+          <p class="role">Software Team Member</p>
+          <p>On Cardiac Data Device, a blood-pressure wearable in development, I built the encrypted SQLite cache for pulse (PPG) data sent over Bluetooth LE: a rolling 24-hour window, an oldest-first upload queue, and corrupt rows quarantined. I also built login, sign-up and onboarding with salted PBKDF2 hashing and lockout, with 38 tests across both.</p>
+          <ul class="tags"><li>React Native</li><li>SQLite</li><li>Bluetooth LE</li></ul>
+        </article>
+      </li>
+      <li class="trace-item reveal">
+        <div class="when">2025<small>Present</small></div>
+        <span class="via" aria-hidden="true"></span>
+        <article class="job">
+          <p class="job-kind">Generational Relief in Prosthetics · Gainesville, FL</p>
+          <h3>UF GRiP</h3>
+          <p class="role">Web Development Team Member</p>
+          <p>I ship features into a 1,197-commit team codebase through reviewed pull requests on a Scrum board. I added rate limiting and security headers, stopped reset tokens from reaching production logs, and wrote a script that boots the real app and checks each ticket's acceptance criteria.</p>
+          <ul class="tags"><li>Web</li><li>Security</li><li>Scrum</li></ul>
+        </article>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ 04 PROJECTS ============ -->
+<section class="section projects" id="projects">
+  <svg class="doodle d5" viewBox="-2 -4 44 34" aria-hidden="true"><path d="M2 16 H12 M12 6 L26 16 L12 26 Z M26 6 V26 M26 16 H40 M22 3 L28 -3 M27 6 L33 0"/></svg>
+  <div class="wrap">
+    <div class="reveal">
+      <p class="sheet">Sheet 04 <i></i> Projects</p>
+      <h2 class="title">Things I've <em>built.</em></h2>
+    </div>
+
+    <article class="feature reveal">
+      <div class="feature-copy">
+        <p class="live"><span class="led-dot" aria-hidden="true"></span>Live on the App Store</p>
+        <h3>Backd</h3>
+        <p class="feature-lead">An accountability app where you actually have to prove your goals, so you can't cheat.</p>
+        <p>I built it for myself, then shipped it as the sole developer: a Swift client on a 107-migration PostgreSQL schema with 79 tables and 122 row-level access policies. 58 invariant checks fail the build if a refactor quietly removes a safety check.</p>
+        <dl class="stats">
+          <div><dt>Commits</dt><dd>1,082</dd></div>
+          <div><dt>Tables</dt><dd>79</dd></div>
+          <div><dt>Access policies</dt><dd>122</dd></div>
+        </dl>
+        <p class="stack">Swift · TypeScript · PostgreSQL</p>
+        <div class="links">
+          <a class="btn" href="https://apps.apple.com/us/app/backd/id6782731742" target="_blank" rel="noopener">App Store ↗</a>
+          <a class="btn ghost" href="https://github.com/anson-antony1/backd-showcase" target="_blank" rel="noopener">Showcase repo ↗</a>
+        </div>
+      </div>
+      <div class="proofs">
+        <p class="proofs-head">Four ways to prove it</p>
+        <div class="stamps">
+          <span class="stamp" style="--sr:-6deg">Photo</span>
+          <span class="stamp alt" style="--sr:4deg">Apple Health</span>
+          <span class="stamp alt" style="--sr:3deg">Location</span>
+          <span class="stamp" style="--sr:-5deg">A friend</span>
+        </div>
+      </div>
+    </article>
+
+    <div class="cards">
+      <article class="card reveal">
+        <div class="card-top"><span class="part">GW-01</span><span class="award">1st · SwampHacks XII</span></div>
+        <h3>Groundwork</h3>
+        <p class="card-lead">Shows a utility supervisor which of 300 real substation sites each truck can reach, where to stage mats, and when weather stops work.</p>
+        <p class="card-mine"><b>My part:</b> the Arduino site beacon and its Python bridge. Soil changes reach the screen in a median 538 ms, and the bridge has offline queueing and 34 tests. I also built the lightning stop-work rule.</p>
+        <p class="stack">Arduino C++ · Python · FastAPI · Auth0</p>
+        <div class="links"><a href="https://github.com/anson-antony1/Groundwork" target="_blank" rel="noopener">Repo ↗</a><a href="https://devpost.com/software/groundwork-4rjseg" target="_blank" rel="noopener">Devpost ↗</a></div>
+      </article>
+      <article class="card reveal">
+        <div class="card-top"><span class="part">HT-02</span><span class="award">1st · DTE Designathon 2026</span></div>
+        <h3>HeatTwin</h3>
+        <p class="card-lead">Forecasts each athlete's core temperature through a practice plan, live, from heart-rate straps.</p>
+        <p class="card-mine"><b>My part:</b> technical lead (147 of 189 commits). I wrote the Bluetooth LE bridge and the physics engine that simulates 16 athletes in about 5.5 ms.</p>
+        <p class="stack">Python · NumPy · FastAPI · React · Bluetooth LE</p>
+        <div class="links"><a href="https://github.com/anson-antony1/HeatTwin" target="_blank" rel="noopener">Repo ↗</a><a href="https://devpost.com/software/heattwin" target="_blank" rel="noopener">Devpost ↗</a></div>
+      </article>
+      <article class="card reveal">
+        <div class="card-top"><span class="part">RL-03</span><span class="award">Best Use of Render · Bay Hacks 2026</span></div>
+        <h3>Relay</h3>
+        <p class="card-lead">Post-discharge patient monitoring that compares each patient to their own baseline, so one noisy reading never reaches a clinician.</p>
+        <p class="card-mine"><b>My part:</b> largest contributor (142 commits). I implemented the HIPAA Security Rule technical safeguards, including an append-only, hash-chained audit log.</p>
+        <p class="stack">Python · Node.js · React · SQL</p>
+        <div class="links"><a href="https://devpost.com/software/relay-k39h7c" target="_blank" rel="noopener">Devpost ↗</a></div>
+      </article>
+      <article class="card reveal">
+        <div class="card-top"><span class="part">IR-04</span><span class="award plain">Solo · 2026</span></div>
+        <h3>InternRadar</h3>
+        <p class="card-lead">Pulls live records from 3 external REST APIs into one normalized schema.</p>
+        <p class="card-mine"><b>My part:</b> all of it. 50 test modules and automated validation gate every build.</p>
+        <p class="stack">Python · FastAPI · REST APIs · SQL</p>
+        <div class="links"><a href="https://github.com/anson-antony1/internradar-showcase" target="_blank" rel="noopener">Showcase ↗</a></div>
+      </article>
+      <article class="card reveal">
+        <div class="card-top"><span class="part">FX-05</span><span class="award">2nd · DTE Designathon 2025</span></div>
+        <h3>FluxCare</h3>
+        <p class="card-lead">A cardiovascular risk tool built on the Framingham models.</p>
+        <p class="card-mine"><b>My part:</b> led full-stack development on a 4-person team, and implemented the models from published clinical coefficients instead of approximating them.</p>
+        <p class="stack">TypeScript · Next.js · SQL</p>
+        <div class="links"><a href="https://devpost.com/software/fluxcare" target="_blank" rel="noopener">Devpost ↗</a></div>
+      </article>
+      <article class="card reveal">
+        <div class="card-top"><span class="part">CN-06</span><span class="award">Winner · HealthHacks 2025</span></div>
+        <h3>CuraNova</h3>
+        <p class="card-lead">A patient-facing tool that screens for health risks.</p>
+        <p class="card-mine"><b>My part:</b> the front-end interfaces, in TypeScript and React, on a 3-person team.</p>
+        <p class="stack">TypeScript · React · Next.js</p>
+        <div class="links"><a href="https://www.youtube.com/watch?v=kjfkS4itj2k" target="_blank" rel="noopener">Demo ↗</a></div>
+      </article>
+    </div>
+
+    <div class="bench reveal">
+      <p class="bench-head">Also on the bench</p>
+      <ul>
+        <li><a href="https://github.com/anson-antony1/ringbuf-c" target="_blank" rel="noopener">Ring Buffer ↗</a><span>C11 circular buffer, no dynamic allocation. 206 assertions pass under -Werror, ASan and UBSan.</span></li>
+        <li><a href="https://github.com/anson-antony1/P1-AVL-Testing-Checkin" target="_blank" rel="noopener">AVL tree ↗</a><span>C++ with Catch2 tests.</span></li>
+        <li><a href="https://github.com/anson-antony1/interquartile-range" target="_blank" rel="noopener">IQR ↗</a><span>C++ with Catch2 tests.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 CONTACT ============ -->
+<section class="contact" id="contact">
+  <svg class="traces" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g class="trace-lines">
+      <path d="M-20 120 H260 L320 60 H560"/>
+      <path d="M-20 470 H180 L240 530 H520 L560 490 H700"/>
+      <path d="M1220 90 H980 L920 150 H760"/>
+      <path d="M1220 420 H1040 L980 480 H860 L820 520 H700"/>
+      <path d="M1220 560 H1100 L1060 600"/>
+    </g>
+    <g class="trace-pulses">
+      <path d="M-20 120 H260 L320 60 H560"/>
+      <path d="M1220 420 H1040 L980 480 H860 L820 520 H700"/>
+      <path d="M-20 470 H180 L240 530 H520 L560 490 H700"/>
+    </g>
+    <g class="vias"><circle cx="560" cy="60" r="9"/><circle cx="700" cy="490" r="9"/><circle cx="760" cy="150" r="9"/><circle cx="700" cy="520" r="9"/></g>
+  </svg>
+  <div class="wrap contact-grid">
+    <div class="reveal">
+      <p class="sheet light">Sheet 05 <i></i> Contact</p>
+      <h2 class="contact-title">Building something?<br><em>Let's talk.</em></h2>
+    </div>
+    <div class="contact-side reveal">
+      <p>Internships, a project you want help with, or feedback on Backd. I'll get back to you.</p>
+      <a class="email" href="mailto:anson.antony@ufl.edu">anson.antony@ufl.edu<span aria-hidden="true">↗</span></a>
+      <button class="copy" type="button" data-copy="anson.antony@ufl.edu">Copy email</button>
+      <span class="copy-status" role="status" aria-live="polite"></span>
+    </div>
+  </div>
+  <footer class="wrap foot">
+    <p>Designed and built by hand in Gainesville, FL.<br>© <span class="year">2026</span> Anson Antony</p>
+    <nav class="foot-links" aria-label="Elsewhere">
+      <a href="https://github.com/anson-antony1" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="https://linkedin.com/in/anson-antony-a913402b2" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="resume.pdf" target="_blank" rel="noopener">Resume ↗</a>
+      <a href="#top">Back to top ↑</a>
+    </nav>
+  </footer>
+</section>
+
+</main>
+</body>
+</html>
