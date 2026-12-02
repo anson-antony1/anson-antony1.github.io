@@ -1,14 +1,87 @@
-// Anson Antony · personal site. No libraries; every block below is one feature.
+// Anson Antony · personal site (rev 2). No libraries; every block below is one feature.
 (() => {
-  document.documentElement.classList.add("js");
+  const root = document.documentElement;
+  root.classList.add("js");
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Storage can throw (private windows, file:// pages), so every read and write goes through these.
+  const load = (area, key) => { try { return window[area].getItem(key); } catch { return null; } };
+  const save = (area, key, value) => { try { window[area].setItem(key, value); } catch { /* fine: just not remembered */ } };
 
-  // ---------- Header: border once you scroll ----------
+  // ---------- Goal tracker: the idea behind Backd, run on this page ----------
+  // The goals live in the HTML (.proof-list). Other features call prove("id") when the visitor
+  // really does the thing. Proved goals are remembered for this tab only (sessionStorage).
+  const GOALS = $$(".proof-list li").map((li) => li.dataset.goal);
+  const proved = new Set((load("sessionStorage", "proved") || "").split(",").filter((id) => GOALS.includes(id)));
+  const panel = $("#proof-panel");
+  const proofBtn = $(".dock-proof");
+  const toast = $(".toast");
+  let toastTimer;
+
+  function renderProof() {
+    const n = proved.size;
+    $$("[data-goal]").forEach((el) => el.classList.toggle("done", proved.has(el.dataset.goal)));
+    $$(".proof-list .status").forEach((el) => (el.textContent = proved.has(el.closest("li").dataset.goal) ? "Proved ✓" : "Due"));
+    $$("[data-proof-count]").forEach((el) => (el.textContent = `${n}/${GOALS.length}`));
+    proofBtn?.style.setProperty("--p", GOALS.length ? n / GOALS.length : 0);
+    const stamp = $(".all-proved");
+    if (stamp) stamp.hidden = !GOALS.length || n < GOALS.length;
+  }
+  function prove(id) {
+    if (!GOALS.includes(id) || proved.has(id)) return;
+    proved.add(id);
+    save("sessionStorage", "proved", [...proved].join(","));
+    renderProof();
+    if (!toast || (panel && !panel.hidden)) return; // the open panel already shows the change
+    const title = $(`.proof-list li[data-goal="${id}"] strong`)?.textContent || id;
+    toast.textContent = proved.size === GOALS.length ? `All ${GOALS.length} proved ✓` : `Proved ✓ ${title} · ${proved.size}/${GOALS.length}`;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove("show"), 2800);
+  }
+  function openPanel(open) {
+    if (!panel) return;
+    panel.hidden = !open;
+    proofBtn?.setAttribute("aria-expanded", String(open));
+    if (open) toast?.classList.remove("show");
+  }
+  proofBtn?.addEventListener("click", () => openPanel(panel.hidden));
+  $$("[data-open-proof]").forEach((el) => el.addEventListener("click", () => openPanel(true)));
+  $(".proof-close")?.addEventListener("click", () => { openPanel(false); proofBtn?.focus(); });
+  addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && panel && !panel.hidden) { openPanel(false); proofBtn?.focus(); }
+  });
+  document.addEventListener("click", (e) => {
+    if (panel && !panel.hidden && !e.target.closest("#proof-panel, .dock-proof, [data-open-proof]")) openPanel(false);
+  });
+  renderProof();
+
+  // "Location" proof: scrolling far enough that a section is really on screen
+  const seen = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        prove(e.target.dataset.proves);
+        seen.unobserve(e.target);
+      }
+    },
+    { threshold: 0.3 }
+  );
+  $$("[data-proves]").forEach((el) => seen.observe(el));
+
+  // ---------- Header: border once you scroll, and the copper progress trace ----------
   const header = $(".site-header");
-  const onScroll = () => header.classList.toggle("scrolled", scrollY > 8);
+  const bar = $(".progress i");
+  const onScroll = () => {
+    header.classList.toggle("scrolled", scrollY > 8);
+    if (bar) {
+      const max = root.scrollHeight - innerHeight;
+      bar.style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`;
+    }
+  };
   addEventListener("scroll", onScroll, { passive: true });
+  addEventListener("resize", onScroll);
   onScroll();
 
   // ---------- Nav: highlight the section in the middle of the screen ----------
@@ -60,7 +133,7 @@
         const end = Number(el.dataset.count);
         const t0 = performance.now();
         const tick = (now) => {
-          const p = Math.min(1, (now - t0) / 1200);
+          const p = Math.min(1, Math.max(0, (now - t0) / 1200)); // same early-first-frame guard as the volume fade
           el.textContent = Math.round(end * (1 - (1 - p) ** 3)).toLocaleString("en-US");
           if (p < 1) requestAnimationFrame(tick);
         };
@@ -71,22 +144,92 @@
   );
   $$(".lcd .num[data-count]").forEach((el) => counter.observe(el));
 
-  // ---------- Groundwork beacon: cycle the LCD text ----------
+  // ---------- Groundwork beacon: its LCD reads the page ----------
+  // The real beacon had a light sensor and showed NO LINK when it lost its connection.
+  // Here LIGHT follows the lights switch and LINK follows the browser's connection.
   const lcd1 = document.getElementById("lcd1");
   const lcd2 = document.getElementById("lcd2");
-  const screens = [
-    ["GROUNDWORK", "SITE BEACON"],
-    ["SOIL     OK", "LINK     OK"],
-    ["NO LINK", "RETRYING..."],
-    ["SOIL     OK", "LINK     OK"],
-  ];
-  if (lcd1 && lcd2 && !reduceMotion) {
-    let n = 0;
-    setInterval(() => {
-      n = (n + 1) % screens.length;
-      [lcd1.textContent, lcd2.textContent] = screens[n];
-    }, 2400);
+  const row = (label, value) => label + " ".repeat(Math.max(1, 11 - label.length - value.length)) + value;
+  const beaconScreens = () =>
+    navigator.onLine === false
+      ? [["NO LINK", "RETRYING..."]]
+      : [
+          ["GROUNDWORK", "SITE BEACON"],
+          [row("LIGHT", root.dataset.lights === "off" ? "LOW" : "OK"), row("LINK", "OK")],
+        ];
+  let beaconN = 0;
+  function showBeacon(n) {
+    if (!lcd1 || !lcd2) return;
+    const screens = beaconScreens();
+    beaconN = n % screens.length;
+    [lcd1.textContent, lcd2.textContent] = screens[beaconN];
   }
+  if (!reduceMotion) setInterval(() => showBeacon(beaconN + 1), 2600);
+  addEventListener("offline", () => showBeacon(0));
+  addEventListener("online", () => showBeacon(1));
+
+  // ---------- Lights switch ----------
+  const lightsBtn = $(".dock-lights");
+  const themeMeta = $('meta[name="theme-color"]');
+  function setLights(on, byUser) {
+    root.dataset.lights = on ? "on" : "off";
+    lightsBtn?.setAttribute("aria-pressed", String(on));
+    lightsBtn?.setAttribute("aria-label", on ? "Lights are on. Turn them off" : "Lights are off. Turn them on");
+    if (themeMeta) themeMeta.content = on ? "#E6ECE1" : "#0C110E";
+    showBeacon(1); // the beacon's light reading
+    if (!byUser) return;
+    save("localStorage", "lights", on ? "on" : "off");
+    prove("lights");
+  }
+  lightsBtn?.addEventListener("click", () => {
+    root.classList.add("theming"); // lets colours fade for a moment (see .theming in styles.css)
+    setLights(root.dataset.lights === "off", true);
+    setTimeout(() => root.classList.remove("theming"), 500);
+  });
+  setLights(root.dataset.lights !== "off", false);
+  showBeacon(0);
+
+  // ---------- Parts list: point at a row, its part lifts on the desk (and the other way round) ----------
+  // One rule decides everything: whichever part number the pointer (or keyboard focus) is on right now.
+  // Nothing is remembered, so a highlight can never get stuck after a drag.
+  const drawing = $(".drawing");
+  if (drawing) {
+    const rows = $$(".bom li[data-part]", drawing);
+    const parts = $$(".obj[data-part]", drawing);
+    let hovered = null; // the row or part under the pointer
+    let focused = null; // the row or part holding keyboard focus (kept apart, so losing focus can't clear a hover)
+    const point = () => {
+      const src = hovered || focused;
+      const n = src?.dataset.part;
+      const fromRow = Boolean(src?.matches("li"));
+      rows.forEach((li) => li.classList.toggle("hl", li.dataset.part === n));
+      parts.forEach((o) => o.classList.toggle("hl", fromRow && o.dataset.part === n)); // only a row lifts a part
+    };
+    drawing.addEventListener("pointerover", (e) => { hovered = e.target.closest("[data-part]"); point(); });
+    drawing.addEventListener("pointerleave", () => { hovered = null; point(); });
+    // :focus-visible is true for keyboard focus only, so clicking the knob doesn't count as "pointing at" the scope
+    drawing.addEventListener("focusin", (e) => { focused = e.target.matches(":focus-visible") ? e.target.closest("[data-part]") : null; point(); });
+    drawing.addEventListener("focusout", () => { focused = null; point(); });
+  }
+
+  // ---------- Toolkit: pick a part, see where I used it ----------
+  $$(".bin").forEach((bin) => {
+    const out = $(".bin-out", bin);
+    if (!out) return;
+    const idle = out.textContent;
+    const pick = (li) => {
+      $$(".parts li", bin).forEach((x) => x.classList.toggle("picked", x === li));
+      out.textContent = li ? `${li.textContent.trim()} → ${li.dataset.used}` : idle;
+      out.classList.toggle("has-pick", Boolean(li));
+    };
+    $$(".parts li[data-used]", bin).forEach((li) => {
+      li.tabIndex = 0;
+      li.addEventListener("pointerenter", () => pick(li));
+      li.addEventListener("focus", () => pick(li));
+      li.addEventListener("click", () => pick(li));
+    });
+    bin.addEventListener("pointerleave", () => pick(null));
+  });
 
   // ---------- Desk: drag things around (mouse/trackpad only, so phones can still scroll) ----------
   const desk = $(".desk");
@@ -131,7 +274,7 @@
         addEventListener("pointerup", up);
         addEventListener("pointercancel", up);
       });
-      // A drag ends with a click event; swallow it so dropping the phone doesn't open the App Store.
+      // A drag ends with a click event; swallow it so dropping the phone doesn't open the tracker.
       obj.addEventListener(
         "click",
         (e) => {
@@ -158,14 +301,14 @@
     const runBtn = $(".run", scope);
     const readout = $(".scope-read", scope);
     const canvas = $("canvas", scope);
+    const knob = $(".knob.vol", scope);
     const g = canvas.getContext("2d");
-    const nowPlaying = $(".now-playing");
     const START = parseFloat(audio.dataset.start) || 0; // skip the quiet intro
-    const VOLUME = 0.55;
     // Web Audio can only read a song served over http(s). On a file:// page it would read
     // silence AND mute the song, so there we skip it and draw a stand-in wave instead.
     const canAnalyse = location.protocol.startsWith("http") && (window.AudioContext || window.webkitAudioContext);
     let actx, analyser, samples, raf, fade;
+    let volume = 0.55;       // what the volume knob is set to
     let armed = false;       // autoplay was blocked; waiting for the visitor's first click or key
     let userStopped = false; // the visitor pressed STOP, so never start again on our own
 
@@ -194,8 +337,10 @@
       const from = audio.volume;
       const t0 = performance.now();
       const step = (now) => {
-        const p = Math.min(1, (now - t0) / ms);
-        audio.volume = from + (target - from) * p;
+        // The first frame's timestamp can be a hair BEFORE t0, which would make p negative and the
+        // volume negative. The browser throws on that and the fade would stop, leaving the song silent.
+        const p = Math.min(1, Math.max(0, (now - t0) / ms));
+        audio.volume = Math.min(1, Math.max(0, from + (target - from) * p));
         if (p < 1) fade = requestAnimationFrame(step);
         else then?.();
       };
@@ -224,7 +369,7 @@
         return false;
       }
       armed = false;
-      fadeTo(VOLUME, 700);
+      fadeTo(volume, 700);
       return true;
     };
     const pause = () => {
@@ -237,9 +382,46 @@
       play();
     };
 
-    runBtn.addEventListener("click", toggle);
+    // RUN on the scope, the scope's screen, the SONG button in the corner, and parts-list row 4
+    $$("[data-toggle-song]").forEach((el) => el.addEventListener("click", toggle));
     $(".scope-screen", scope).addEventListener("click", toggle);
-    nowPlaying?.addEventListener("click", pause);
+
+    // ---------- Volume knob: drag up or down, or use the arrow keys ----------
+    const setVolume = (v) => {
+      volume = Math.max(0, Math.min(1, v));
+      const pct = Math.round(volume * 100);
+      knob.style.setProperty("--turn", `${-135 + volume * 270}deg`);
+      knob.setAttribute("aria-valuenow", pct);
+      knob.setAttribute("aria-valuetext", `${pct} percent`);
+      if (!audio.paused) {
+        cancelAnimationFrame(fade); // a fade in progress would fight the knob
+        audio.volume = volume;
+      }
+    };
+    if (knob) {
+      knob.addEventListener("pointerdown", (e) => {
+        e.stopPropagation(); // don't drag the whole scope across the desk
+        knob.setPointerCapture(e.pointerId);
+        const y0 = e.clientY;
+        const v0 = volume;
+        const move = (ev) => setVolume(v0 + (y0 - ev.clientY) / 140); // 140px of travel = the full range
+        const up = () => {
+          knob.removeEventListener("pointermove", move);
+          knob.removeEventListener("pointerup", up);
+          knob.removeEventListener("pointercancel", up);
+        };
+        knob.addEventListener("pointermove", move);
+        knob.addEventListener("pointerup", up);
+        knob.addEventListener("pointercancel", up);
+      });
+      knob.addEventListener("keydown", (e) => {
+        const step = { ArrowUp: 0.05, ArrowRight: 0.05, ArrowDown: -0.05, ArrowLeft: -0.05 }[e.key];
+        if (!step) return;
+        e.preventDefault();
+        setVolume(volume + step);
+      });
+      setVolume(volume);
+    }
 
     // ---------- Autoplay ----------
     // Browsers block sound until the visitor has clicked or pressed a key on the page.
@@ -252,9 +434,8 @@
         unlock(); // already playing (autoplay was allowed): connect the real waveform now
         return stopListening();
       }
-      // RUN, the screen and the header key toggle the song themselves; starting it here
-      // too would make that same click stop it again.
-      if (e.target.closest?.(".run, .scope-screen, .now-playing")) return stopListening();
+      // These toggle the song themselves; starting it here too would make that same click stop it again.
+      if (e.target.closest?.("[data-toggle-song], .scope-screen")) return stopListening();
       if (await play(true)) stopListening(); // a modifier key (like ⌘) doesn't count; wait for the next one
     }
     GESTURES.forEach((t) => addEventListener(t, onFirstGesture, true));
@@ -267,30 +448,26 @@
     // If a browser ignores the early seek, catch it as soon as playback starts.
     audio.addEventListener("playing", () => {
       if (audio.currentTime < START - 0.25) audio.currentTime = START;
+      prove("song"); // "Sound" proof
     });
     // Loop from where the song kicks in, not from the intro.
     audio.addEventListener("ended", () => {
       audio.currentTime = START;
       audio.play();
     });
-    audio.addEventListener("play", () => {
-      scope.classList.add("on");
-      runBtn.textContent = "STOP";
-      runBtn.setAttribute("aria-pressed", "true");
-      runBtn.setAttribute("aria-label", "Pause Stressed Out (instrumental) by Babyface");
-      if (nowPlaying) nowPlaying.hidden = false;
+    const showPlaying = (playing) => {
+      scope.classList.toggle("on", playing);
+      root.classList.toggle("song-on", playing);
+      runBtn.textContent = playing ? "STOP" : "RUN";
+      runBtn.setAttribute("aria-label", `${playing ? "Pause" : "Play"} Stressed Out (instrumental) by Babyface`);
+      $$("[data-toggle-song][aria-pressed]").forEach((el) => el.setAttribute("aria-pressed", String(playing)));
+      $(".dock-song")?.setAttribute("aria-label", playing ? "Pause the song" : "Play the song");
       cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(loop);
-    });
-    audio.addEventListener("pause", () => {
-      scope.classList.remove("on");
-      runBtn.textContent = "RUN";
-      runBtn.setAttribute("aria-pressed", "false");
-      runBtn.setAttribute("aria-label", "Play Stressed Out (instrumental) by Babyface");
-      if (nowPlaying) nowPlaying.hidden = true;
-      cancelAnimationFrame(raf);
-      draw();
-    });
+      if (playing) raf = requestAnimationFrame(loop);
+      else draw();
+    };
+    audio.addEventListener("play", () => showPlaying(true));
+    audio.addEventListener("pause", () => showPlaying(false));
 
     function draw(time = 0) {
       const W = canvas.width;
@@ -368,7 +545,7 @@
     sizeCanvas();
   }
 
-  // ---------- Copy email ----------
+  // ---------- Copy email ("A friend" proof) ----------
   const copyBtn = $(".copy");
   const copyStatus = $(".copy-status");
   copyBtn?.addEventListener("click", async () => {
@@ -382,8 +559,10 @@
       getSelection().addRange(range);
       copyStatus.textContent = "Selected. Press ⌘C.";
     }
+    prove("hi");
     setTimeout(() => (copyStatus.textContent = ""), 2400);
   });
+  $(".email")?.addEventListener("click", () => prove("hi"));
 
   const year = $(".year");
   if (year) year.textContent = new Date().getFullYear();

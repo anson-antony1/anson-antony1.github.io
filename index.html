@@ -13,9 +13,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=JetBrains+Mono:wght@400;500;700&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&display=swap">
-  <link rel="stylesheet" href="styles.css">
-  <script>document.documentElement.classList.add("js")</script>
-  <script src="main.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=2">
+  <!-- Runs before the page paints: marks JS as on, and restores "lights off" so there is no flash. -->
+  <script>document.documentElement.classList.add("js");try{if(localStorage.getItem("lights")==="off")document.documentElement.dataset.lights="off"}catch(e){}</script>
+  <script src="main.js?v=2" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -45,155 +46,181 @@
       <a href="#contact">Contact</a>
     </nav>
     <div class="keys">
-      <button class="key now-playing" type="button" hidden aria-label="Pause music">
-        <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-      </button>
       <a class="key" href="https://github.com/anson-antony1" target="_blank" rel="noopener" aria-label="GitHub"><svg><use href="#i-github"/></svg></a>
       <a class="key" href="https://linkedin.com/in/anson-antony-a913402b2" target="_blank" rel="noopener" aria-label="LinkedIn"><svg><use href="#i-linkedin"/></svg></a>
       <a class="key" href="resume.pdf" target="_blank" rel="noopener" aria-label="Resume (PDF)"><svg><use href="#i-file"/></svg></a>
     </div>
   </div>
+  <!-- A copper trace that fills as you scroll -->
+  <div class="progress" aria-hidden="true"><i></i></div>
 </header>
 
 <main id="main">
 
-<!-- ============ HERO ============ -->
+<!-- ============ SHEET 00: THE BENCH ============ -->
 <section class="hero" id="top">
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <p class="eyebrow"><span class="led-dot" aria-hidden="true"></span>Computer Engineering @ UF · Class of '28</p>
-      <h1 class="name">Anson<br>Antony<span class="dot">.</span></h1>
-      <p class="tagline">From the <em>breadboard</em><br>to the <em>App Store.</em></p>
-      <p class="intro">I build iOS apps, wire sensors to the cloud, and write the tests that keep both honest.</p>
-      <div class="hero-actions">
-        <a class="key key-lg" href="https://github.com/anson-antony1" target="_blank" rel="noopener" aria-label="GitHub"><svg><use href="#i-github"/></svg></a>
-        <a class="key key-lg" href="https://linkedin.com/in/anson-antony-a913402b2" target="_blank" rel="noopener" aria-label="LinkedIn"><svg><use href="#i-linkedin"/></svg></a>
-        <a class="key key-lg" href="resume.pdf" target="_blank" rel="noopener" aria-label="Resume (PDF)"><svg><use href="#i-file"/></svg></a>
-        <a class="btn-line" href="#projects">See what I've built <span aria-hidden="true">↓</span></a>
-      </div>
-    </div>
-
-    <div class="desk" aria-label="A desk with some of my things on it">
-      <!-- Polaroid. Drop a photo named photo.jpg next to index.html and it shows up here. -->
-      <figure class="obj polaroid" style="--x:1%;--y:4%;--r:-6deg;--w:29cqw;--i:0">
-        <svg class="clip" viewBox="0 0 90 60" aria-hidden="true"><path d="M24 34 L31 5 H59 L66 34" fill="none" stroke="#A3A9AE" stroke-width="3.5" stroke-linejoin="round"/><rect x="8" y="30" width="74" height="26" rx="4" fill="#1A1E19"/><rect x="8" y="30" width="74" height="7" rx="3" fill="#353B33"/></svg>
-        <div class="photo">
-          <span class="initials" aria-hidden="true">AA</span>
-          <small aria-hidden="true">photo.jpg goes here</small>
-          <img src="photo.jpg" alt="Anson Antony" onerror="this.remove()">
-        </div>
-        <figcaption>hi, I'm Anson.</figcaption>
-      </figure>
-
-      <!-- Backd on a phone (illustration) -->
-      <a class="obj phone" href="https://apps.apple.com/us/app/backd/id6782731742" target="_blank" rel="noopener" aria-label="Backd on the App Store" style="--x:37%;--y:1%;--r:5deg;--w:23cqw;--i:1">
-        <div class="phone-frame">
-          <span class="island" aria-hidden="true"></span>
-          <div class="screen" aria-hidden="true">
-            <div class="app-head"><b>Backd</b><span>3/5 this week</span></div>
-            <p class="app-label">Today</p>
-            <div class="goal"><strong>Run 2 miles</strong><span>Proof · Apple Health</span><em class="pill">Proved ✓</em></div>
-            <div class="goal"><strong>Read 20 pages</strong><span>Proof · Photo</span><em class="pill due">Due 10 PM</em></div>
-            <div class="goal"><strong>Gym before class</strong><span>Proof · Location</span><em class="pill friend">Backed by a friend</em></div>
-            <span class="prove">Prove it</span>
-          </div>
-        </div>
-        <span class="tag">Backd · on the App Store ↗</span>
-      </a>
-
-      <!-- Award rosette -->
-      <a class="obj rosette" href="#projects" aria-label="5 hackathon awards, see projects" style="--x:76%;--y:2%;--r:9deg;--w:18cqw;--i:2">
-        <svg viewBox="0 0 160 230" aria-hidden="true">
-          <path d="M52 120 L30 222 L50 206 L64 228 L82 128 Z" fill="#9A4A1B"/>
-          <path d="M108 120 L130 222 L110 206 L96 228 L78 128 Z" fill="#B85C25"/>
-          <circle cx="80" cy="80" r="66" fill="none" stroke="#F2C230" stroke-width="24" stroke-dasharray="7 3.4"/>
-          <circle cx="80" cy="80" r="52" fill="#FBF6E4" stroke="#B85C25" stroke-width="3"/>
-          <circle cx="80" cy="80" r="45" fill="none" stroke="#B85C25" stroke-width="1" stroke-dasharray="2 3"/>
-          <text x="80" y="52" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="500" font-size="9" letter-spacing="1.5" fill="#1A1E19">HACKATHON</text>
-          <text x="80" y="94" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="38" fill="#1E5B3F">5×</text>
-          <text x="80" y="113" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="500" font-size="9" letter-spacing="1.5" fill="#1A1E19">AWARDS</text>
-        </svg>
-      </a>
-
-      <!-- Oscilloscope music player -->
-      <div class="obj scope" style="--x:62%;--y:37%;--r:3deg;--w:36cqw;--i:3">
-        <div class="scope-body">
-          <div class="scope-top"><span>SCOPE-01 · 1 CH</span><span class="power" aria-hidden="true"></span></div>
-          <div class="scope-main">
-            <div class="scope-screen">
-              <canvas width="440" height="260" aria-hidden="true"></canvas>
-              <span class="scope-read" aria-hidden="true">CH1 · STOP</span>
-            </div>
-            <div class="scope-panel" aria-hidden="true">
-              <span class="knob"></span>
-              <span class="knob sm"></span>
-              <span class="knob sm"></span>
-            </div>
-          </div>
-          <div class="scope-foot">
-            <button class="run" type="button" aria-pressed="false" aria-label="Play Stressed Out (instrumental) by Babyface">RUN</button>
-            <p class="scope-label"><b>Stressed Out</b><span>Babyface · instrumental</span></p>
-          </div>
-        </div>
-        <!-- data-start: where the song kicks in, in seconds. Found with tools/find_audio_start.py -->
-        <audio id="song" src="audio/stressed-out.mp3" preload="metadata" data-start="6.95"></audio>
-      </div>
-
-      <!-- Groundwork site beacon -->
-      <figure class="obj beacon" style="--x:0%;--y:61%;--r:-3deg;--w:39cqw;--i:4">
-        <svg viewBox="0 0 330 230" role="img" aria-label="The Arduino site beacon I built for Groundwork">
-          <path d="M120 26 C 118 -10, 150 -6, 160 -30" stroke="#C8372D" stroke-width="5" fill="none" stroke-linecap="round"/>
-          <path d="M148 26 C 150 -2, 190 0, 205 -30" stroke="#F2C230" stroke-width="5" fill="none" stroke-linecap="round"/>
-          <path d="M176 26 C 182 6, 230 10, 250 -24" stroke="#2F6FD1" stroke-width="5" fill="none" stroke-linecap="round"/>
-          <rect x="12" y="20" width="310" height="204" rx="10" fill="#0E7C86" stroke="#0A5F67" stroke-width="2"/>
-          <g fill="#E6ECE1" stroke="#B9BEC2" stroke-width="2"><circle cx="28" cy="36" r="6"/><circle cx="306" cy="36" r="6"/><circle cx="28" cy="208" r="6"/><circle cx="306" cy="208" r="6"/></g>
-          <rect x="96" y="22" width="180" height="12" fill="#1A1E19"/>
-          <g fill="#D4A548"><rect x="102" y="25" width="5" height="5"/><rect x="116" y="25" width="5" height="5"/><rect x="130" y="25" width="5" height="5"/><rect x="144" y="25" width="5" height="5"/><rect x="158" y="25" width="5" height="5"/><rect x="172" y="25" width="5" height="5"/><rect x="186" y="25" width="5" height="5"/><rect x="200" y="25" width="5" height="5"/><rect x="214" y="25" width="5" height="5"/><rect x="228" y="25" width="5" height="5"/><rect x="242" y="25" width="5" height="5"/><rect x="256" y="25" width="5" height="5"/></g>
-          <rect x="0" y="52" width="44" height="40" rx="3" fill="#C9CDD1" stroke="#8E9499" stroke-width="2"/>
-          <rect x="0" y="160" width="36" height="32" rx="3" fill="#232822"/>
-          <rect x="58" y="50" width="240" height="104" rx="6" fill="#1F4A2A"/>
-          <rect x="70" y="62" width="216" height="80" rx="3" fill="#111"/>
-          <rect class="lcd-glass" x="76" y="68" width="204" height="68" rx="2" fill="#B5D334"/>
-          <text class="lcd-line" id="lcd1" x="88" y="96" font-family="JetBrains Mono, monospace" font-size="17" font-weight="500" fill="#22320F" xml:space="preserve">GROUNDWORK</text>
-          <text class="lcd-line" id="lcd2" x="88" y="122" font-family="JetBrains Mono, monospace" font-size="17" font-weight="500" fill="#22320F" xml:space="preserve">SITE BEACON</text>
-          <rect x="130" y="172" width="104" height="30" rx="2" fill="#1A1E19"/>
-          <g fill="#B9BEC2"><rect x="136" y="166" width="4" height="6"/><rect x="148" y="166" width="4" height="6"/><rect x="160" y="166" width="4" height="6"/><rect x="172" y="166" width="4" height="6"/><rect x="184" y="166" width="4" height="6"/><rect x="196" y="166" width="4" height="6"/><rect x="208" y="166" width="4" height="6"/><rect x="220" y="166" width="4" height="6"/></g>
-          <circle class="led led-red" cx="256" cy="176" r="5.5" fill="#E0463A"/>
-          <circle class="led led-green" cx="274" cy="176" r="5.5" fill="#53C26B"/>
-          <circle cx="282" cy="204" r="0" fill="none"/>
-          <circle cx="92" cy="188" r="17" fill="#1A1E19"/><circle cx="92" cy="188" r="3.5" fill="#444"/>
-          <text x="248" y="206" font-family="JetBrains Mono, monospace" font-size="9" fill="#E6ECE1" letter-spacing="1">GW-BEACON</text>
-        </svg>
-        <figcaption>Groundwork site beacon · 1st @ SwampHacks XII</figcaption>
-      </figure>
-
-      <!-- Sticky note -->
-      <div class="obj sticky" style="--x:47%;--y:72%;--r:-4deg;--w:17cqw;--i:5">
-        <span class="sticky-head">note to self</span>
-        <p>Goal: run 3× this week.<br>Proof: required.</p>
-      </div>
-
-      <!-- Resistor -->
-      <figure class="obj resistor" style="--x:70%;--y:80%;--r:-12deg;--w:25cqw;--i:6">
-        <svg viewBox="0 0 200 40" aria-hidden="true">
-          <line x1="0" y1="20" x2="200" y2="20" stroke="#9AA1A6" stroke-width="3" stroke-linecap="round"/>
-          <rect x="56" y="8" width="88" height="24" rx="12" fill="#E5C597"/>
-          <rect x="72" y="8" width="7" height="24" fill="#6B3E1E"/><rect x="86" y="8" width="7" height="24" fill="#151515"/><rect x="100" y="8" width="7" height="24" fill="#E0701E"/><rect x="126" y="8" width="7" height="24" fill="#C9A23A"/>
-        </svg>
-        <figcaption>10kΩ, for scale</figcaption>
-      </figure>
-
-      <p class="desk-hint" aria-hidden="true">everything on the desk moves · <button type="button" class="tidy">tidy up</button></p>
-    </div>
-  </div>
-
   <div class="wrap">
-    <div class="titleblock" aria-hidden="true">
-      <div><span>Drawn by</span>A. Antony</div>
-      <div><span>Discipline</span>Computer Eng.</div>
-      <div><span>Location</span>Gainesville, FL</div>
-      <div><span>Rev</span>2026.12</div>
-      <div><span>Sheet</span>00 / 05</div>
+    <div class="drawing">
+      <span class="corner" aria-hidden="true"></span>
+      <div class="zones h" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
+      <div class="zones v" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span></div>
+
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="led-dot" aria-hidden="true"></span>Computer Engineering @ UF · Class of '28</p>
+          <h1 class="name">Anson<br>Antony<span class="dot">.</span></h1>
+          <p class="tagline">From the <em>breadboard</em><br>to the <em>App Store.</em></p>
+          <p class="intro">I build iOS apps, wire sensors to the cloud, and write the tests that keep both honest.</p>
+          <div class="hero-actions">
+            <a class="btn btn-lg" href="#projects">See what I've built <span aria-hidden="true">↓</span></a>
+            <a class="btn btn-lg ghost" href="resume.pdf" target="_blank" rel="noopener">Resume <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+
+        <!-- The desk. Each part has a numbered balloon that matches the parts list below. -->
+        <div class="desk" role="group" aria-label="My desk, drawn as an assembly. The parts list below explains each item.">
+
+          <!-- 1. Polaroid -->
+          <figure class="obj polaroid" data-part="1" style="--x:1%;--y:4%;--r:-6deg;--w:29cqw;--mx:1%;--my:3%;--mw:40cqw;--i:0">
+            <span class="balloon" aria-hidden="true">1</span>
+            <svg class="clip" viewBox="0 0 90 60" aria-hidden="true"><path d="M24 34 L31 5 H59 L66 34" fill="none" stroke="#A3A9AE" stroke-width="3.5" stroke-linejoin="round"/><rect x="8" y="30" width="74" height="26" rx="4" fill="#1A1E19"/><rect x="8" y="30" width="74" height="7" rx="3" fill="#353B33"/></svg>
+            <div class="photo">
+              <span class="initials" aria-hidden="true">AA</span>
+              <img src="photo.jpg" alt="Anson Antony" onerror="this.remove()">
+            </div>
+            <figcaption>hi, I'm Anson.</figcaption>
+          </figure>
+
+          <!-- 2. Phone: Backd, tracking this visit (see "Goal tracker" in main.js) -->
+          <button type="button" class="obj phone" data-part="2" data-open-proof aria-label="Backd on a phone, tracking your goals on this page. Open the goal tracker." style="--x:37%;--y:1%;--r:5deg;--w:23cqw;--mx:47%;--my:0%;--mw:27cqw;--i:1">
+            <span class="balloon" aria-hidden="true">2</span>
+            <span class="phone-frame">
+              <span class="island"></span>
+              <span class="screen">
+                <span class="app-head"><b>Backd</b><span><span data-proof-count>0/5</span> this visit</span></span>
+                <span class="app-label">Your goals here</span>
+                <span class="goals">
+                  <span class="goal" data-goal="meet"><strong>Meet Anson</strong><i>✓</i></span>
+                  <span class="goal" data-goal="song"><strong>Hear the scope</strong><i>✓</i></span>
+                  <span class="goal" data-goal="lights"><strong>Flip the lights</strong><i>✓</i></span>
+                  <span class="goal" data-goal="builds"><strong>See the builds</strong><i>✓</i></span>
+                  <span class="goal" data-goal="hi"><strong>Say hi</strong><i>✓</i></span>
+                </span>
+                <span class="prove">Prove it</span>
+              </span>
+            </span>
+          </button>
+
+          <!-- 3. Award rosette -->
+          <a class="obj rosette" data-part="3" href="#projects" aria-label="5 hackathon awards, see projects" style="--x:76%;--y:2%;--r:9deg;--w:18cqw;--mx:77%;--my:4%;--mw:21cqw;--i:2">
+            <span class="balloon" aria-hidden="true">3</span>
+            <svg viewBox="0 0 160 230" aria-hidden="true">
+              <path d="M52 120 L30 222 L50 206 L64 228 L82 128 Z" fill="#9A4A1B"/>
+              <path d="M108 120 L130 222 L110 206 L96 228 L78 128 Z" fill="#B85C25"/>
+              <circle cx="80" cy="80" r="66" fill="none" stroke="#F2C230" stroke-width="24" stroke-dasharray="7 3.4"/>
+              <circle cx="80" cy="80" r="52" fill="#FBF6E4" stroke="#B85C25" stroke-width="3"/>
+              <circle cx="80" cy="80" r="45" fill="none" stroke="#B85C25" stroke-width="1" stroke-dasharray="2 3"/>
+              <text x="80" y="52" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="500" font-size="9" letter-spacing="1.5" fill="#1A1E19">HACKATHON</text>
+              <text x="80" y="94" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="38" fill="#1E5B3F">5×</text>
+              <text x="80" y="113" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="500" font-size="9" letter-spacing="1.5" fill="#1A1E19">AWARDS</text>
+            </svg>
+          </a>
+
+          <!-- 4. Oscilloscope: the music player. RUN plays, the big knob is volume. -->
+          <div class="obj scope" data-part="4" style="--x:62%;--y:37%;--r:3deg;--w:36cqw;--mx:45%;--my:50%;--mw:53cqw;--i:3">
+            <span class="balloon" aria-hidden="true">4</span>
+            <div class="scope-body">
+              <div class="scope-top"><span>SCOPE-01 · 1 CH</span><span class="power" aria-hidden="true"></span></div>
+              <div class="scope-main">
+                <div class="scope-screen">
+                  <canvas width="440" height="260" aria-hidden="true"></canvas>
+                  <span class="scope-read" aria-hidden="true">CH1 · STOP</span>
+                </div>
+                <div class="scope-panel">
+                  <div class="knob vol" role="slider" tabindex="0" aria-label="Volume" aria-valuemin="0" aria-valuemax="100" aria-valuenow="55" aria-valuetext="55 percent"></div>
+                  <span class="knob-label" aria-hidden="true">VOL</span>
+                  <span class="knob sm" aria-hidden="true"></span>
+                  <span class="knob sm" aria-hidden="true"></span>
+                </div>
+              </div>
+              <div class="scope-foot">
+                <button class="run" type="button" data-toggle-song aria-pressed="false" aria-label="Play Stressed Out (instrumental) by Babyface">RUN</button>
+                <p class="scope-label"><b>Stressed Out</b><span>Babyface · instrumental</span></p>
+              </div>
+            </div>
+            <!-- data-start: where the song kicks in, in seconds. Found with tools/find_audio_start.py -->
+            <audio id="song" src="audio/stressed-out.mp3" preload="metadata" data-start="6.95"></audio>
+          </div>
+
+          <!-- 5. Groundwork site beacon. Its LCD reads the page: LIGHT follows the lights switch, LINK follows your connection. -->
+          <figure class="obj beacon" data-part="5" style="--x:0%;--y:61%;--r:-3deg;--w:39cqw;--mx:0%;--my:47%;--mw:44cqw;--i:4">
+            <span class="balloon" aria-hidden="true">5</span>
+            <svg viewBox="0 -32 330 262" role="img" aria-label="The Arduino site beacon I built for Groundwork">
+              <path d="M120 26 C 118 -10, 150 -6, 160 -30" stroke="#C8372D" stroke-width="5" fill="none" stroke-linecap="round"/>
+              <path d="M148 26 C 150 -2, 190 0, 205 -30" stroke="#F2C230" stroke-width="5" fill="none" stroke-linecap="round"/>
+              <path d="M176 26 C 182 6, 230 10, 250 -24" stroke="#2F6FD1" stroke-width="5" fill="none" stroke-linecap="round"/>
+              <rect x="12" y="20" width="310" height="204" rx="10" fill="#0E7C86" stroke="#0A5F67" stroke-width="2"/>
+              <g fill="#E6ECE1" stroke="#B9BEC2" stroke-width="2"><circle cx="28" cy="36" r="6"/><circle cx="306" cy="36" r="6"/><circle cx="28" cy="208" r="6"/><circle cx="306" cy="208" r="6"/></g>
+              <rect x="96" y="22" width="180" height="12" fill="#1A1E19"/>
+              <g fill="#D4A548"><rect x="102" y="25" width="5" height="5"/><rect x="116" y="25" width="5" height="5"/><rect x="130" y="25" width="5" height="5"/><rect x="144" y="25" width="5" height="5"/><rect x="158" y="25" width="5" height="5"/><rect x="172" y="25" width="5" height="5"/><rect x="186" y="25" width="5" height="5"/><rect x="200" y="25" width="5" height="5"/><rect x="214" y="25" width="5" height="5"/><rect x="228" y="25" width="5" height="5"/><rect x="242" y="25" width="5" height="5"/><rect x="256" y="25" width="5" height="5"/></g>
+              <rect x="0" y="52" width="44" height="40" rx="3" fill="#C9CDD1" stroke="#8E9499" stroke-width="2"/>
+              <rect x="0" y="160" width="36" height="32" rx="3" fill="#232822"/>
+              <rect x="58" y="50" width="240" height="104" rx="6" fill="#1F4A2A"/>
+              <rect x="70" y="62" width="216" height="80" rx="3" fill="#111"/>
+              <rect class="lcd-glass" x="76" y="68" width="204" height="68" rx="2" fill="#B5D334"/>
+              <text class="lcd-line" id="lcd1" x="88" y="96" font-family="JetBrains Mono, monospace" font-size="17" font-weight="500" fill="#22320F" xml:space="preserve">GROUNDWORK</text>
+              <text class="lcd-line" id="lcd2" x="88" y="122" font-family="JetBrains Mono, monospace" font-size="17" font-weight="500" fill="#22320F" xml:space="preserve">SITE BEACON</text>
+              <rect x="130" y="172" width="104" height="30" rx="2" fill="#1A1E19"/>
+              <g fill="#B9BEC2"><rect x="136" y="166" width="4" height="6"/><rect x="148" y="166" width="4" height="6"/><rect x="160" y="166" width="4" height="6"/><rect x="172" y="166" width="4" height="6"/><rect x="184" y="166" width="4" height="6"/><rect x="196" y="166" width="4" height="6"/><rect x="208" y="166" width="4" height="6"/><rect x="220" y="166" width="4" height="6"/></g>
+              <circle class="led led-red" cx="256" cy="176" r="5.5" fill="#E0463A"/>
+              <circle class="led led-green" cx="274" cy="176" r="5.5" fill="#53C26B"/>
+              <circle cx="92" cy="188" r="17" fill="#1A1E19"/><circle cx="92" cy="188" r="3.5" fill="#444"/>
+              <text x="248" y="206" font-family="JetBrains Mono, monospace" font-size="9" fill="#E6ECE1" letter-spacing="1">GW-BEACON</text>
+            </svg>
+          </figure>
+
+          <!-- 6. Sticky note -->
+          <button type="button" class="obj sticky" data-part="6" data-open-proof style="--x:47%;--y:72%;--r:-4deg;--w:17cqw;--mx:6%;--my:80%;--mw:24cqw;--i:5">
+            <span class="balloon" aria-hidden="true">6</span>
+            <span class="sticky-head">note to self</span>
+            <span class="sticky-text">Goal: see the whole page.<br>Proof: required.</span>
+          </button>
+
+          <!-- 7. Resistor -->
+          <figure class="obj resistor" data-part="7" style="--x:70%;--y:80%;--r:-12deg;--w:25cqw;--mx:40%;--my:90%;--mw:32cqw;--i:6">
+            <span class="balloon" aria-hidden="true">7</span>
+            <svg viewBox="0 0 200 40" role="img" aria-label="A 10 kilohm resistor">
+              <line x1="0" y1="20" x2="200" y2="20" stroke="#9AA1A6" stroke-width="3" stroke-linecap="round"/>
+              <rect x="56" y="8" width="88" height="24" rx="12" fill="#E5C597"/>
+              <rect x="72" y="8" width="7" height="24" fill="#6B3E1E"/><rect x="86" y="8" width="7" height="24" fill="#151515"/><rect x="100" y="8" width="7" height="24" fill="#E0701E"/><rect x="126" y="8" width="7" height="24" fill="#C9A23A"/>
+            </svg>
+          </figure>
+        </div>
+      </div>
+
+      <!-- Bottom of the drawing: parts list on the left, title block on the right -->
+      <div class="drawing-foot">
+        <div class="bom">
+          <p class="bom-head"><span>Parts list</span><span class="fine-only">point at a row to find the part</span></p>
+          <ol>
+            <li data-part="1"><a class="bom-row" href="#about"><b>1</b><span class="bom-part">Polaroid</span><span class="bom-note">That's me. CE at UF, class of '28.</span></a></li>
+            <li data-part="2"><button type="button" class="bom-row" data-open-proof><b>2</b><span class="bom-part">Phone</span><span class="bom-note">Backd, my app. Here it tracks your visit.</span></button></li>
+            <li data-part="3"><a class="bom-row" href="#projects"><b>3</b><span class="bom-part">Rosette</span><span class="bom-note">5 hackathon awards.</span></a></li>
+            <li data-part="4"><button type="button" class="bom-row" data-toggle-song><b>4</b><span class="bom-part">Scope</span><span class="bom-note">Plays music. The big knob is volume.</span></button></li>
+            <li data-part="5"><a class="bom-row" href="#groundwork"><b>5</b><span class="bom-part">Beacon</span><span class="bom-note">From Groundwork. 1st at SwampHacks XII.</span></a></li>
+            <li data-part="6"><button type="button" class="bom-row" data-open-proof><b>6</b><span class="bom-part">Sticky note</span><span class="bom-note">Goals need proof. Open the tracker.</span></button></li>
+            <li data-part="7"><div class="bom-row"><b>7</b><span class="bom-part">Resistor</span><span class="bom-note">10 kΩ. For scale.</span></div></li>
+            <li class="fine-only"><div class="bom-row"><b>8</b><span class="bom-part">Bench</span><span class="bom-note">Everything on it moves. <button type="button" class="tidy">Tidy up</button></span></div></li>
+          </ol>
+        </div>
+        <div class="titleblock" aria-hidden="true">
+          <div class="wide"><span>Title</span>Anson's bench, general arrangement</div>
+          <div><span>Drawn by</span>A. Antony</div>
+          <div><span>Location</span>Gainesville, FL</div>
+          <div><span>Rev</span>2026.12</div>
+          <div><span>Sheet</span>00 / 05</div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -207,15 +234,33 @@
       <div class="reveal">
         <p class="sheet">Sheet 01 <i></i> About</p>
         <h2 class="title">Hey, I'm <em>Anson.</em></h2>
+
+        <!-- Me as a chip: classes go in on the left, what I build comes out on the right -->
+        <div class="pinout">
+          <ul class="pins in" aria-label="What goes in: coursework">
+            <li>Data Structures &amp; Algorithms</li>
+            <li>Operating Systems</li>
+            <li>Digital Logic</li>
+            <li>Computer Organization</li>
+          </ul>
+          <div class="ic" aria-hidden="true"><b>AA</b><small>CE · '28</small></div>
+          <ul class="pins out" aria-label="What comes out: what I build">
+            <li>iOS apps</li>
+            <li>Firmware &amp; bridges</li>
+            <li>APIs &amp; databases</li>
+            <li>Tests that gate the build</li>
+          </ul>
+          <p class="pin-cap" aria-hidden="true"><span>In · coursework</span><span>Out · what I build</span></p>
+        </div>
       </div>
-      <div class="about-copy reveal">
+
+      <div class="about-copy reveal" data-proves="meet">
         <p class="lead">I'm a Computer Engineering student at UF who likes building things people actually use, from the firmware up to the App Store.</p>
         <p>Right now that's Backd, my accountability app, plus engineering work at StopSafe, UF GRiP and Dream Team Engineering. I care about software that holds up: tests, invariant checks, and knowing what every line does.</p>
         <div class="edu">
           <p class="edu-school">University of Florida</p>
           <div class="edu-row"><h3>B.S. Computer Engineering</h3><span class="edu-year">'28</span></div>
           <p class="edu-meta">3.75 GPA · Dean's List · Expected May 2028</p>
-          <p class="edu-courses">Data Structures &amp; Algorithms · Operating Systems · Digital Logic · Computer Organization</p>
         </div>
       </div>
     </div>
@@ -237,31 +282,68 @@
       <p class="sheet">Sheet 02 <i></i> Toolkit</p>
       <h2 class="title">My <em>parts bin.</em></h2>
     </div>
+    <!-- data-used = where I actually used that part. A part without it just isn't clickable. -->
     <div class="bins">
       <article class="bin reveal">
         <header><span class="bin-label">Languages</span><span class="bin-count">08</span></header>
-        <ul class="parts"><li>Python</li><li>SQL</li><li>C++</li><li>TypeScript</li><li>C</li><li>Swift</li><li>Java</li><li>JavaScript</li></ul>
-        <span class="handle" aria-hidden="true"></span>
+        <ul class="parts">
+          <li data-used="Groundwork · HeatTwin · Relay · InternRadar">Python</li>
+          <li data-used="InternRadar · Relay · FluxCare · StopSafe">SQL</li>
+          <li data-used="Groundwork firmware · AVL tree · IQR">C++</li>
+          <li data-used="Backd · FluxCare · CuraNova">TypeScript</li>
+          <li data-used="Ring Buffer">C</li>
+          <li data-used="Backd">Swift</li>
+          <li data-used="AP Computer Science A">Java</li>
+          <li data-used="Coursework">JavaScript</li>
+        </ul>
+        <p class="bin-out" aria-live="polite">Pick a part to see where I used it.</p>
       </article>
       <article class="bin reveal">
         <header><span class="bin-label">Backend &amp; data</span><span class="bin-count">08</span></header>
-        <ul class="parts"><li>PostgreSQL</li><li>FastAPI</li><li>REST APIs</li><li>SQLite</li><li>scikit-learn</li><li>NumPy</li><li>Docker</li><li>Auth0</li></ul>
-        <span class="handle" aria-hidden="true"></span>
+        <ul class="parts">
+          <li data-used="Backd">PostgreSQL</li>
+          <li data-used="Groundwork · HeatTwin · InternRadar">FastAPI</li>
+          <li data-used="InternRadar · Groundwork">REST APIs</li>
+          <li data-used="Dream Team's pulse-data cache">SQLite</li>
+          <li data-used="Groundwork's weather forecast">scikit-learn</li>
+          <li data-used="HeatTwin's physics engine">NumPy</li>
+          <li data-used="Backd's database tests">Docker</li>
+          <li data-used="Groundwork's login page">Auth0</li>
+        </ul>
+        <p class="bin-out" aria-live="polite">Pick a part to see where I used it.</p>
       </article>
       <article class="bin reveal">
         <header><span class="bin-label">Mobile &amp; web</span><span class="bin-count">05</span></header>
-        <ul class="parts"><li>iOS (Swift)</li><li>React Native</li><li>React</li><li>Next.js</li><li>Node.js</li></ul>
-        <span class="handle" aria-hidden="true"></span>
+        <ul class="parts">
+          <li data-used="Backd">iOS (Swift)</li>
+          <li data-used="Dream Team's Cardiac Data Device">React Native</li>
+          <li data-used="Relay · CuraNova">React</li>
+          <li data-used="FluxCare · CuraNova">Next.js</li>
+          <li data-used="Relay">Node.js</li>
+        </ul>
+        <p class="bin-out" aria-live="polite">Pick a part to see where I used it.</p>
       </article>
       <article class="bin reveal">
         <header><span class="bin-label">Hardware</span><span class="bin-count">04</span></header>
-        <ul class="parts"><li>Arduino</li><li>Bluetooth LE</li><li>Serial / USB bridges</li><li>Embedded C</li></ul>
-        <span class="handle" aria-hidden="true"></span>
+        <ul class="parts">
+          <li data-used="Groundwork's site beacon">Arduino</li>
+          <li data-used="HeatTwin · Dream Team">Bluetooth LE</li>
+          <li data-used="Groundwork">Serial / USB bridges</li>
+          <li data-used="Ring Buffer">Embedded C</li>
+        </ul>
+        <p class="bin-out" aria-live="polite">Pick a part to see where I used it.</p>
       </article>
       <article class="bin reveal">
         <header><span class="bin-label">Practices</span><span class="bin-count">06</span></header>
-        <ul class="parts"><li>pytest</li><li>Catch2</li><li>GitHub Actions CI/CD</li><li>Git &amp; code review</li><li>Render deploys</li><li>AI-assisted dev (Claude Code)</li></ul>
-        <span class="handle" aria-hidden="true"></span>
+        <ul class="parts">
+          <li data-used="Backd's Python tooling">pytest</li>
+          <li data-used="AVL tree · IQR">Catch2</li>
+          <li data-used="Backd">GitHub Actions CI/CD</li>
+          <li data-used="StopSafe · UF GRiP">Git &amp; code review</li>
+          <li data-used="Groundwork · Relay">Render deploys</li>
+          <li data-used="Backd">AI-assisted dev (Claude Code)</li>
+        </ul>
+        <p class="bin-out" aria-live="polite">Pick a part to see where I used it.</p>
       </article>
     </div>
   </div>
@@ -322,7 +404,7 @@
       <h2 class="title">Things I've <em>built.</em></h2>
     </div>
 
-    <article class="feature reveal">
+    <article class="feature reveal" id="backd" data-proves="builds">
       <div class="feature-copy">
         <p class="live"><span class="led-dot" aria-hidden="true"></span>Live on the App Store</p>
         <h3>Backd</h3>
@@ -347,66 +429,113 @@
           <span class="stamp alt" style="--sr:3deg">Location</span>
           <span class="stamp" style="--sr:-5deg">A friend</span>
         </div>
+        <button type="button" class="try-it" data-open-proof>This page runs on the same idea. See your goals <span aria-hidden="true">→</span></button>
       </div>
     </article>
 
+    <p class="legend reveal" aria-hidden="true"><span class="key-mine">copper</span> I built it <span class="key-team">dashed</span> teammates or outside</p>
+
     <div class="cards">
-      <article class="card reveal">
+      <article class="card reveal" id="groundwork">
         <div class="card-top"><span class="part">GW-01</span><span class="award">1st · SwampHacks XII</span></div>
         <h3>Groundwork</h3>
         <p class="card-lead">Shows a utility supervisor which of 300 real substation sites each truck can reach, where to stage mats, and when weather stops work.</p>
-        <p class="card-mine"><b>My part:</b> the Arduino site beacon and its Python bridge. Soil changes reach the screen in a median 538 ms, and the bridge has offline queueing and 34 tests. I also built the lightning stop-work rule.</p>
+        <ol class="path" aria-label="Signal path. Copper steps are the ones I built.">
+          <li>Soil, light, pressure</li>
+          <li class="mine">Arduino beacon</li>
+          <li class="mine">Python bridge</li>
+          <li>Cloud API</li>
+          <li>Dashboard</li>
+        </ol>
+        <p class="path-note"><b>538 ms</b> median from a soil change to the screen. A lost link shows NO LINK within 6 s.</p>
+        <p class="card-mine">Also mine: the lightning stop-work rule, the login page, the deployment, and 34 tests on the bridge.</p>
         <p class="stack">Arduino C++ · Python · FastAPI · Auth0</p>
         <div class="links"><a href="https://github.com/anson-antony1/Groundwork" target="_blank" rel="noopener">Repo ↗</a><a href="https://devpost.com/software/groundwork-4rjseg" target="_blank" rel="noopener">Devpost ↗</a></div>
       </article>
+
       <article class="card reveal">
         <div class="card-top"><span class="part">HT-02</span><span class="award">1st · DTE Designathon 2026</span></div>
         <h3>HeatTwin</h3>
         <p class="card-lead">Forecasts each athlete's core temperature through a practice plan, live, from heart-rate straps.</p>
-        <p class="card-mine"><b>My part:</b> technical lead (147 of 189 commits). I wrote the Bluetooth LE bridge and the physics engine that simulates 16 athletes in about 5.5 ms.</p>
+        <ol class="path" aria-label="Signal path. Copper steps are the ones I built.">
+          <li>Heart-rate strap</li>
+          <li class="mine">Bluetooth LE bridge</li>
+          <li class="mine">Kalman filter</li>
+          <li class="mine">Physics engine</li>
+          <li class="mine">Plan optimizer</li>
+          <li>Trainer's screen</li>
+        </ol>
+        <p class="path-note"><b>5.5 ms</b> to simulate 16 athletes, fast enough to run inside the optimizer's search.</p>
+        <p class="card-mine">Technical lead on a 3-person team (147 of 189 commits). I wrote the API contracts so we could build in parallel.</p>
         <p class="stack">Python · NumPy · FastAPI · React · Bluetooth LE</p>
         <div class="links"><a href="https://github.com/anson-antony1/HeatTwin" target="_blank" rel="noopener">Repo ↗</a><a href="https://devpost.com/software/heattwin" target="_blank" rel="noopener">Devpost ↗</a></div>
       </article>
+
       <article class="card reveal">
         <div class="card-top"><span class="part">RL-03</span><span class="award">Best Use of Render · Bay Hacks 2026</span></div>
         <h3>Relay</h3>
         <p class="card-lead">Post-discharge patient monitoring that compares each patient to their own baseline, so one noisy reading never reaches a clinician.</p>
-        <p class="card-mine"><b>My part:</b> largest contributor (142 commits). I implemented the HIPAA Security Rule technical safeguards, including an append-only, hash-chained audit log.</p>
+        <ol class="path" aria-label="How an alert fires">
+          <li>Patient readings</li>
+          <li>Their own baseline</li>
+          <li>3 signals, 24 h each</li>
+          <li>Alert</li>
+        </ol>
+        <ul class="path safeguards" aria-label="Safeguards I implemented">
+          <li class="mine">Unique user IDs</li>
+          <li class="mine">Auto logoff</li>
+          <li class="mine">Encryption at rest</li>
+          <li class="mine">Hash-chained audit log</li>
+        </ul>
+        <p class="path-note"><b>4 safeguards</b> from the HIPAA Security Rule, which I implemented.</p>
+        <p class="card-mine">Largest contributor on a 4-person team (142 commits). 28 simulated patients across 15 recovery pathways.</p>
         <p class="stack">Python · Node.js · React · SQL</p>
         <div class="links"><a href="https://devpost.com/software/relay-k39h7c" target="_blank" rel="noopener">Devpost ↗</a></div>
       </article>
+
       <article class="card reveal">
         <div class="card-top"><span class="part">IR-04</span><span class="award plain">Solo · 2026</span></div>
         <h3>InternRadar</h3>
         <p class="card-lead">Pulls live records from 3 external REST APIs into one normalized schema.</p>
-        <p class="card-mine"><b>My part:</b> all of it. 50 test modules and automated validation gate every build.</p>
+        <ol class="path" aria-label="Signal path. Copper steps are the ones I built.">
+          <li>3 REST APIs</li>
+          <li class="mine">Normalize</li>
+          <li class="mine">One schema</li>
+          <li class="mine">Validation gate</li>
+          <li class="mine">Build</li>
+        </ol>
+        <p class="path-note"><b>50 test modules.</b> Automated validation gates every build.</p>
+        <p class="card-mine">Solo project, start to finish.</p>
         <p class="stack">Python · FastAPI · REST APIs · SQL</p>
         <div class="links"><a href="https://github.com/anson-antony1/internradar-showcase" target="_blank" rel="noopener">Showcase ↗</a></div>
-      </article>
-      <article class="card reveal">
-        <div class="card-top"><span class="part">FX-05</span><span class="award">2nd · DTE Designathon 2025</span></div>
-        <h3>FluxCare</h3>
-        <p class="card-lead">A cardiovascular risk tool built on the Framingham models.</p>
-        <p class="card-mine"><b>My part:</b> led full-stack development on a 4-person team, and implemented the models from published clinical coefficients instead of approximating them.</p>
-        <p class="stack">TypeScript · Next.js · SQL</p>
-        <div class="links"><a href="https://devpost.com/software/fluxcare" target="_blank" rel="noopener">Devpost ↗</a></div>
-      </article>
-      <article class="card reveal">
-        <div class="card-top"><span class="part">CN-06</span><span class="award">Winner · HealthHacks 2025</span></div>
-        <h3>CuraNova</h3>
-        <p class="card-lead">A patient-facing tool that screens for health risks.</p>
-        <p class="card-mine"><b>My part:</b> the front-end interfaces, in TypeScript and React, on a 3-person team.</p>
-        <p class="stack">TypeScript · React · Next.js</p>
-        <div class="links"><a href="https://www.youtube.com/watch?v=kjfkS4itj2k" target="_blank" rel="noopener">Demo ↗</a></div>
       </article>
     </div>
 
     <div class="bench reveal">
       <p class="bench-head">Also on the bench</p>
       <ul>
-        <li><a href="https://github.com/anson-antony1/ringbuf-c" target="_blank" rel="noopener">Ring Buffer ↗</a><span>C11 circular buffer, no dynamic allocation. 206 assertions pass under -Werror, ASan and UBSan.</span></li>
-        <li><a href="https://github.com/anson-antony1/P1-AVL-Testing-Checkin" target="_blank" rel="noopener">AVL tree ↗</a><span>C++ with Catch2 tests.</span></li>
-        <li><a href="https://github.com/anson-antony1/interquartile-range" target="_blank" rel="noopener">IQR ↗</a><span>C++ with Catch2 tests.</span></li>
+        <li>
+          <a href="https://devpost.com/software/fluxcare" target="_blank" rel="noopener">FluxCare ↗</a>
+          <span>A cardiovascular risk tool. I led full-stack on a 4-person team and implemented the Framingham models from the published clinical coefficients.</span>
+          <em class="award">2nd · DTE Designathon 2025</em>
+        </li>
+        <li>
+          <a href="https://www.youtube.com/watch?v=kjfkS4itj2k" target="_blank" rel="noopener">CuraNova ↗</a>
+          <span>A patient-facing tool that screens for health risks. I built the front end in TypeScript and React on a 3-person team.</span>
+          <em class="award">Winner · HealthHacks 2025</em>
+        </li>
+        <li>
+          <a href="https://github.com/anson-antony1/ringbuf-c" target="_blank" rel="noopener">Ring Buffer ↗</a>
+          <span>C11 circular buffer, no dynamic allocation. 206 assertions pass under -Werror, ASan and UBSan.</span>
+        </li>
+        <li>
+          <a href="https://github.com/anson-antony1/P1-AVL-Testing-Checkin" target="_blank" rel="noopener">AVL tree ↗</a>
+          <span>C++ with Catch2 tests.</span>
+        </li>
+        <li>
+          <a href="https://github.com/anson-antony1/interquartile-range" target="_blank" rel="noopener">IQR ↗</a>
+          <span>C++ with Catch2 tests.</span>
+        </li>
       </ul>
     </div>
   </div>
@@ -439,6 +568,7 @@
       <a class="email" href="mailto:anson.antony@ufl.edu">anson.antony@ufl.edu<span aria-hidden="true">↗</span></a>
       <button class="copy" type="button" data-copy="anson.antony@ufl.edu">Copy email</button>
       <span class="copy-status" role="status" aria-live="polite"></span>
+      <p class="all-proved" hidden>All 5 goals proved. You'd do well on Backd.</p>
     </div>
   </div>
   <footer class="wrap foot">
@@ -447,11 +577,45 @@
       <a href="https://github.com/anson-antony1" target="_blank" rel="noopener">GitHub ↗</a>
       <a href="https://linkedin.com/in/anson-antony-a913402b2" target="_blank" rel="noopener">LinkedIn ↗</a>
       <a href="resume.pdf" target="_blank" rel="noopener">Resume ↗</a>
+      <a href="https://github.com/anson-antony1/anson-antony1.github.io" target="_blank" rel="noopener">Source ↗</a>
       <a href="#top">Back to top ↑</a>
     </nav>
   </footer>
 </section>
 
 </main>
+
+<!-- ============ BENCH CONTROLS (always in the corner) ============ -->
+<div class="dock" role="group" aria-label="Bench controls">
+  <button type="button" class="dock-song" data-toggle-song aria-pressed="false" aria-label="Play the song">
+    <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="dock-text">Song</span>
+  </button>
+  <button type="button" class="dock-lights" aria-pressed="true" aria-label="Lights are on. Turn them off">
+    <span class="dock-text">Lights</span><span class="switch" aria-hidden="true"></span>
+  </button>
+  <button type="button" class="dock-proof" aria-expanded="false" aria-controls="proof-panel">
+    <span class="ring" aria-hidden="true"></span><span><span data-proof-count>0/5</span> proved</span>
+  </button>
+</div>
+
+<!-- The goal tracker: a small working demo of the idea behind Backd -->
+<aside class="proof-panel" id="proof-panel" aria-label="Goal tracker" hidden>
+  <header>
+    <p><b>Backd</b>, for this page</p>
+    <button type="button" class="proof-close" aria-label="Close the goal tracker">×</button>
+  </header>
+  <p class="proof-intro">My app makes you prove your goals. So here are five for this visit, and yes, proof is required.</p>
+  <ol class="proof-list">
+    <li data-goal="meet"><span class="check" aria-hidden="true">✓</span><span class="g"><strong>Meet Anson</strong><small>Proof · Location. Scroll to About.</small></span><em class="status">Due</em></li>
+    <li data-goal="song"><span class="check" aria-hidden="true">✓</span><span class="g"><strong>Hear the scope</strong><small>Proof · Sound. Play the song.</small></span><em class="status">Due</em></li>
+    <li data-goal="lights"><span class="check" aria-hidden="true">✓</span><span class="g"><strong>Flip the lights</strong><small>Proof · Light sensor. Use the switch.</small></span><em class="status">Due</em></li>
+    <li data-goal="builds"><span class="check" aria-hidden="true">✓</span><span class="g"><strong>See the builds</strong><small>Proof · Location. Scroll to Projects.</small></span><em class="status">Due</em></li>
+    <li data-goal="hi"><span class="check" aria-hidden="true">✓</span><span class="g"><strong>Say hi</strong><small>Proof · A friend. Copy or open my email.</small></span><em class="status">Due</em></li>
+  </ol>
+  <p class="proof-foot">The real app checks photos, Apple Health, location and friends. <a href="https://apps.apple.com/us/app/backd/id6782731742" target="_blank" rel="noopener">Get Backd ↗</a></p>
+</aside>
+
+<div class="toast" role="status" aria-live="polite"></div>
+
 </body>
 </html>

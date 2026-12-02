@@ -9,3 +9,12 @@ My personal site. Plain HTML, CSS and JavaScript: no build step, no dependencies
   `python3 tools/find_audio_start.py audio/<song>.mp3`.
 - **Photo:** put `photo.jpg` next to `index.html` and it shows up in the polaroid.
 - **Resume:** `resume.pdf` is the public "Website" variant (no phone number).
+
+## Where things live (rev 2)
+
+- **Desk parts:** each `.obj` in `index.html` sets its own place and size (`--x --y --w`, plus `--mx --my --mw` for phones).
+  The parts list under the desk (`.bom`) matches parts by `data-part`.
+- **Goal tracker:** the five goals are the `<li>`s in `.proof-list`. Anything in `main.js` can mark one done with `prove("id")`.
+- **Lights switch:** `[data-lights="off"]` at the top of `styles.css` holds the lights-off colours.
+- **Signal paths on project cards:** an `<ol class="path">`; give a step `class="mine"` if I built it.
+- **Stylesheet or script changed?** Bump `?v=2` on both links in `index.html`, so returning visitors don't mix new HTML with a cached old file.
