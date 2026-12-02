@@ -15,6 +15,7 @@ My personal site. Plain HTML, CSS and JavaScript: no build step, no dependencies
 - **Desk parts:** each `.obj` in `index.html` sets its own place and size (`--x --y --w`, plus `--mx --my --mw` for phones).
   The parts list under the desk (`.bom`) matches parts by `data-part`.
 - **Goal tracker:** the five goals are the `<li>`s in `.proof-list`. Anything in `main.js` can mark one done with `prove("id")`.
-- **Lights switch:** `[data-lights="off"]` at the top of `styles.css` holds the lights-off colours.
+- **Lights switch:** the page opens with the lights off (`data-lights="off"` on `<html>` in `index.html`) and remembers
+  a visitor's choice. `[data-lights="off"]` at the top of `styles.css` holds the lights-off colours.
 - **Signal paths on project cards:** an `<ol class="path">`; give a step `class="mine"` if I built it.
 - **Stylesheet or script changed?** Bump `?v=2` on both links in `index.html`, so returning visitors don't mix new HTML with a cached old file.

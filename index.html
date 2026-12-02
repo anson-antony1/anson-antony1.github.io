@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-lights="off">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Anson Antony · Computer Engineering @ UF</title>
   <meta name="description" content="Anson Antony: Computer Engineering student at the University of Florida. iOS apps, hardware bridges, and the tests that keep them honest.">
-  <meta name="theme-color" content="#E6ECE1">
+  <meta name="theme-color" content="#0C110E">
   <meta property="og:title" content="Anson Antony">
   <meta property="og:description" content="From the breadboard to the App Store.">
   <meta property="og:type" content="website">
@@ -14,8 +14,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=JetBrains+Mono:wght@400;500;700&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&display=swap">
   <link rel="stylesheet" href="styles.css?v=2">
-  <!-- Runs before the page paints: marks JS as on, and restores "lights off" so there is no flash. -->
-  <script>document.documentElement.classList.add("js");try{if(localStorage.getItem("lights")==="off")document.documentElement.dataset.lights="off"}catch(e){}</script>
+  <!-- The page opens with the lights off (data-lights="off" on <html>). This runs before the page paints:
+       it marks JS as on, and turns the lights on if the visitor chose that last time, so there is no flash. -->
+  <script>document.documentElement.classList.add("js");try{if(localStorage.getItem("lights")==="on")document.documentElement.dataset.lights="on"}catch(e){}</script>
   <script src="main.js?v=2" defer></script>
 </head>
 <body>
@@ -590,7 +591,7 @@
   <button type="button" class="dock-song" data-toggle-song aria-pressed="false" aria-label="Play the song">
     <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="dock-text">Song</span>
   </button>
-  <button type="button" class="dock-lights" aria-pressed="true" aria-label="Lights are on. Turn them off">
+  <button type="button" class="dock-lights" aria-pressed="false" aria-label="Lights are off. Turn them on">
     <span class="dock-text">Lights</span><span class="switch" aria-hidden="true"></span>
   </button>
   <button type="button" class="dock-proof" aria-expanded="false" aria-controls="proof-panel">
